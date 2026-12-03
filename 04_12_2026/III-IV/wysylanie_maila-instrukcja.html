@@ -26,6 +26,7 @@ h1{font-size:clamp(1.6rem,4vw,2.2rem);margin:0}
 .card:nth-child(7){border-color:#2f9e6d}
 .card:nth-child(8){border-color:#e0a800}
 .card:nth-child(9){border-color:#d9556b}
+.card:nth-child(10){border-color:#7a4fd0}
 .step{display:inline-block;background:#275fc0;color:#fff;font-weight:800;border-radius:999px;padding:6px 14px;font-size:.95rem;margin-bottom:8px}
 .card.done .step{background:#2f9e6d}
 .title{font-size:clamp(1.15rem,3vw,1.4rem);margin:0 0 8px}
@@ -54,7 +55,7 @@ h1{font-size:clamp(1.6rem,4vw,2.2rem);margin:0}
 
 <div class="progressWrap">
 <div class="progress"><div id="bar"></div></div>
-<span id="progressText">0 z 9</span>
+<span id="progressText">0 z 10</span>
 </div>
 
 <div class="grid">
@@ -90,17 +91,26 @@ h1{font-size:clamp(1.6rem,4vw,2.2rem);margin:0}
 
 <div class="card">
 <span class="step">Krok 4</span>
-<p class="title"><span class="emoji">📬</span>Wybierz odbiorcę i wpisz adres</p>
+<p class="title"><span class="emoji">📬</span>Wybierz odbiorcę</p>
 <p class="text">Na samej górze nowego, mniejszego okna jest pole <b>„Do”</b>.</p>
-<div class="big">Kliknij pole <b>„Do”</b> i wpisz adres e-mail odbiorcy.<br>Naciśnij <b>Enter</b>.</div>
-<div class="example">Przykład: <b>ela.makiejdrzazga@fingo.edu.pl</b></div>
+<div class="big">Kliknij pole <b>„Do”</b>.</div>
+<p class="text">Tam wpisujesz adres osoby, która ma dostać wiadomość.</p>
+<p class="text">Nie wpisuj adresu w temacie ani w dużym polu.</p>
+<label class="check"><input type="checkbox" onchange="update()"><span>Wykonałem ten krok ✓</span></label>
+</div>
+
+<div class="card">
+<span class="step">Krok 5</span>
+<p class="title"><span class="emoji">🔤</span>Wpisz adres e-mail</p>
+<p class="text">W polu <b>„Do”</b> wpisz adres odbiorcy.</p>
+<div class="big">Przykład: <b>ela.makiejdrzazga@fingo.edu.pl</b><br>Naciśnij <b>Enter</b>.</div>
 <p class="text">Sprawdź każdą literę. W adresie musi być znak <b>@</b>.</p>
 <p class="text">Jeden zły znak może sprawić, że wiadomość nie trafi do właściwej osoby.</p>
 <label class="check"><input type="checkbox" onchange="update()"><span>Wykonałem ten krok ✓</span></label>
 </div>
 
 <div class="card">
-<span class="step">Krok 5</span>
+<span class="step">Krok 6</span>
 <p class="title"><span class="emoji">🏷️</span>Wpisz temat</p>
 <p class="text">Pod polem <b>„Do”</b> jest pole <b>„Temat”</b>.</p>
 <div class="big">Kliknij „Temat” i napisz krótko, o czym jest wiadomość.</div>
@@ -109,7 +119,7 @@ h1{font-size:clamp(1.6rem,4vw,2.2rem);margin:0}
 </div>
 
 <div class="card">
-<span class="step">Krok 6</span>
+<span class="step">Krok 7</span>
 <p class="title"><span class="emoji">💬</span>Napisz wiadomość</p>
 <p class="text">Kliknij <b>duże puste pole</b> pod tematem.</p>
 <div class="big">Napisz, co chcesz przekazać.</div>
@@ -118,7 +128,7 @@ h1{font-size:clamp(1.6rem,4vw,2.2rem);margin:0}
 </div>
 
 <div class="card">
-<span class="step">Krok 7</span>
+<span class="step">Krok 8</span>
 <p class="title"><span class="emoji">📎</span>Dodaj załącznik</p>
 <p class="text">Jeśli masz plik, na przykład rysunek albo zdjęcie, kliknij ikonę <b>spinacza</b> na dole okna.</p>
 <div class="big">Kliknij ikonę spinacza 📎.</div>
@@ -128,7 +138,7 @@ h1{font-size:clamp(1.6rem,4vw,2.2rem);margin:0}
 </div>
 
 <div class="card">
-<span class="step">Krok 8</span>
+<span class="step">Krok 9</span>
 <p class="title"><span class="emoji">🔍</span>Sprawdź wiadomość</p>
 <p class="text">Zanim klikniesz „Wyślij”, sprawdź:</p>
 <div class="big">
@@ -142,7 +152,7 @@ h1{font-size:clamp(1.6rem,4vw,2.2rem);margin:0}
 </div>
 
 <div class="card">
-<span class="step">Krok 9</span>
+<span class="step">Krok 10</span>
 <p class="title"><span class="emoji">🚀</span>Wyślij wiadomość</p>
 <p class="text">Kliknij niebieski przycisk <b>„Wyślij”</b>.</p>
 <div class="big">Kliknij <b>„Wyślij”</b> ✉️</div>
@@ -169,8 +179,8 @@ function update(){
     const label=b.nextElementSibling;
     label.textContent=b.checked?'Gotowe! Świetna robota! 🎉':'Wykonałem ten krok ✓';
   });
-  document.getElementById('bar').style.width=(done*100/9)+'%';
-  document.getElementById('progressText').textContent=done+' z 9';
+  document.getElementById('bar').style.width=(done*10)+'%';
+  document.getElementById('progressText').textContent=done+' z 10';
 }
 </script>
 </body>
