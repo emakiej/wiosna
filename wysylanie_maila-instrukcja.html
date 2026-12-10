@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wyślij e-mail — wszystkie kroki</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,"Segoe UI",sans-serif;background:#eef4fb;color:#213650}
+main{max-width:980px;margin:auto;padding:16px}
+header{text-align:center;margin-bottom:16px}
+h1{font-size:clamp(1.6rem,4vw,2.2rem);margin:0}
+.sub{color:#5e728c;margin:8px 0 0;font-size:1.05rem}
+.progressWrap{background:#fff;border-radius:999px;padding:8px 16px;box-shadow:0 4px 16px #1a3c5c10;margin:14px auto;max-width:640px;display:flex;align-items:center;gap:12px}
+.progress{flex:1;height:16px;border-radius:999px;background:#e3ebf6;overflow:hidden}
+.progress div{height:100%;width:0%;background:linear-gradient(90deg,#2f9e6d,#275fc0);transition:width .3s}
+#progressText{font-weight:800;color:#275fc0;white-space:nowrap;font-size:.95rem}
+.grid{display:grid;gap:14px}
+.card{background:#fff;border-radius:22px;padding:18px;box-shadow:0 5px 20px #1a3c5c12;border-left:10px solid #275fc0;transition:.2s}
+.card.done{background:#f2fbf6;border-color:#2f9e6d}
+.card:nth-child(2){border-color:#2f9e6d}
+.card:nth-child(3){border-color:#e0a800}
+.card:nth-child(4){border-color:#d9556b}
+.card:nth-child(5){border-color:#7a4fd0}
+.card:nth-child(6){border-color:#275fc0}
+.card:nth-child(7){border-color:#2f9e6d}
+.card:nth-child(8){border-color:#e0a800}
+.card:nth-child(9){border-color:#d9556b}
+.card:nth-child(10){border-color:#7a4fd0}
+.step{display:inline-block;background:#275fc0;color:#fff;font-weight:800;border-radius:999px;padding:6px 14px;font-size:.95rem;margin-bottom:8px}
+.card.done .step{background:#2f9e6d}
+.title{font-size:clamp(1.15rem,3vw,1.4rem);margin:0 0 8px}
+.text{font-size:1.08rem;line-height:1.55;margin:6px 0}
+.big{background:#fff8d9;border:3px dashed #e0a800;border-radius:16px;padding:12px 14px;margin:10px 0;font-size:1.15rem;line-height:1.45}
+.example{background:#eaf1fb;border-radius:14px;padding:12px;margin:10px 0;font-size:1.02rem}
+.example b{color:#1b4f93}
+.emoji{font-size:1.7rem;margin-right:8px}
+.check{display:flex;align-items:center;gap:12px;margin-top:14px;background:#f6f8fc;border-radius:16px;padding:10px 14px;cursor:pointer;user-select:none}
+.check:hover{background:#eef3fb}
+.check input{width:26px;height:26px;accent-color:#2f9e6d;cursor:pointer;flex:none}
+.check span{font-weight:750;font-size:1.05rem}
+.card.done .check{background:#e6f7ee}
+.card.done .check span{color:#19643e}
+.note{background:#effaf3;border:3px solid #97c4aa;border-radius:18px;padding:16px;margin-top:16px;text-align:center}
+.note b{color:#19643e}
+@media(min-width:860px){.grid{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>✉️ Wyślij swój pierwszy e-mail</h1>
+<p class="sub">Przeczytaj wszystkie kroki. Zrób je po kolei, od góry do dołu. Po każdym wykonanym kroku zaznacz ✓.</p>
+</header>
+
+<div class="progressWrap">
+<div class="progress"><div id="bar"></div></div>
+<span id="progressText">0 z 10</span>
+</div>
+
+<div class="grid">
+
+<div class="card">
+<span class="step">Krok 1</span>
+<p class="title"><span class="emoji">➕</span>Otwórz nową kartę</p>
+<p class="text">W przeglądarce znajdź mały znak <b>+</b> obok nazwy otwartej strony.</p>
+<div class="big">Kliknij <b>+</b>, aby otworzyć nową kartę.</div>
+<p class="text">Nowa karta jest jak czysta kartka — w niej zaczniesz kolejne kroki.</p>
+<label class="check"><input type="checkbox" onchange="update()"><span>Wykonałem ten krok ✓</span></label>
+</div>
+
+<div class="card">
+<span class="step">Krok 2</span>
+<p class="title"><span class="emoji">🌐</span>Otwórz pocztę Google</p>
+<p class="text">W nowej karcie kliknij pasek adresu u góry okna.</p>
+<div class="big">Wpisz: <b>mail.google.com</b><br>Naciśnij <b>Enter</b>.</div>
+<p class="text">Adres strony jest jak adres domu — mówi komputerowi, gdzie ma iść.</p>
+<label class="check"><input type="checkbox" onchange="update()"><span>Wykonałem ten krok ✓</span></label>
+</div>
+
+<div class="card">
+<span class="step">Krok 3</span>
+<p class="title"><span class="emoji">👤</span>Sprawdź swoje konto</p>
+<p class="text">Spójrz w <b>prawy górny róg</b> strony.</p>
+<div class="big">Kliknij okrągły przycisk z literą.</div>
+<p class="text">Sprawdź, czy widzisz <b>swoje</b> imię lub adres e-mail.</p>
+<p class="text">Jeśli to nie Twoje konto, poproś dorosłego o pomoc.</p>
+<label class="check"><input type="checkbox" onchange="update()"><span>Wykonałem ten krok ✓</span></label>
+</div>
+
+<div class="card">
+<span class="step">Krok 4</span>
+<p class="title"><span class="emoji">✏️</span>Zacznij nową wiadomość</p>
+<p class="text">Po lewej stronie jest niebieski przycisk.</p>
+<div class="big">Kliknij <b>„Utwórz”</b>.</div>
+<p class="text">Otworzy się małe okno z nową wiadomością.</p>
+<p class="text">To jest jak nowa kartka, na której dopiero zaczniesz pisać.</p>
+<label class="check"><input type="checkbox" onchange="update()"><span>Wykonałem ten krok ✓</span></label>
+</div>
+
+<div class="card">
+<span class="step">Krok 5</span>
+<p class="title"><span class="emoji">📬</span>Wybierz odbiorcę i wpisz adres</p>
+<p class="text">Na samej górze nowego, mniejszego okna jest pole <b>„Do”</b>.</p>
+<div class="big">Kliknij pole <b>„Do”</b> i wpisz adres e-mail odbiorcy.<br>Naciśnij <b>Enter</b>.</div>
+<div class="example">Przykład: <b>ela.makiejdrzazga@fingo.edu.pl</b></div>
+<p class="text">Sprawdź każdą literę. W adresie musi być znak <b>@</b>.</p>
+<p class="text">Jeden zły znak może sprawić, że wiadomość nie trafi do właściwej osoby.</p>
+<label class="check"><input type="checkbox" onchange="update()"><span>Wykonałem ten krok ✓</span></label>
+</div>
+
+<div class="card">
+<span class="step">Krok 6</span>
+<p class="title"><span class="emoji">🏷️</span>Wpisz temat</p>
+<p class="text">Pod polem <b>„Do”</b> jest pole <b>„Temat”</b>.</p>
+<div class="big">Kliknij „Temat” i napisz krótko, o czym jest wiadomość.</div>
+<div class="example">Napisz na przykład: <b>Moje zadanie</b></div>
+<label class="check"><input type="checkbox" onchange="update()"><span>Wykonałem ten krok ✓</span></label>
+</div>
+
+<div class="card">
+<span class="step">Krok 7</span>
+<p class="title"><span class="emoji">💬</span>Napisz wiadomość</p>
+<p class="text">Kliknij <b>duże puste pole</b> pod tematem.</p>
+<div class="big">Napisz, co chcesz przekazać.</div>
+<div class="example">Dzień dobry,<br>przesyłam swoje zadanie.<br>Pozdrawiam,<br>Imię</div>
+<label class="check"><input type="checkbox" onchange="update()"><span>Wykonałem ten krok ✓</span></label>
+</div>
+
+<div class="card">
+<span class="step">Krok 8</span>
+<p class="title"><span class="emoji">📎</span>Dodaj załącznik</p>
+<p class="text">Jeśli masz plik, na przykład rysunek albo zdjęcie, kliknij ikonę <b>spinacza</b> na dole okna.</p>
+<div class="big">Kliknij ikonę spinacza 📎.</div>
+<p class="text">Wybierz plik i kliknij <b>„Otwórz”</b>.</p>
+<p class="text">Załącznik to plik, który jedzie razem z wiadomością.</p>
+<label class="check"><input type="checkbox" onchange="update()"><span>Wykonałem ten krok ✓</span></label>
+</div>
+
+<div class="card">
+<span class="step">Krok 9</span>
+<p class="title"><span class="emoji">🔍</span>Sprawdź wiadomość</p>
+<p class="text">Zanim klikniesz „Wyślij”, sprawdź:</p>
+<div class="big">
+✅ Czy adres w „Do” jest dobry?<br>
+✅ Czy temat jest wpisany?<br>
+✅ Czy napisałeś wiadomość?<br>
+✅ Czy załącznik został dodany?
+</div>
+<p class="text">Jeśli coś jest nie tak, możesz to poprawić.</p>
+<label class="check"><input type="checkbox" onchange="update()"><span>Wykonałem ten krok ✓</span></label>
+</div>
+
+<div class="card">
+<span class="step">Krok 10</span>
+<p class="title"><span class="emoji">🚀</span>Wyślij wiadomość</p>
+<p class="text">Kliknij niebieski przycisk <b>„Wyślij”</b>.</p>
+<div class="big">Kliknij <b>„Wyślij”</b> ✉️</div>
+<p class="text">Gotowe! Wiadomość poleci do odbiorcy.</p>
+<p class="text">Jeśli nie jesteś pewien, czy wszystko jest dobrze, poproś dorosłego, aby sprawdził wiadomość przed wysłaniem.</p>
+<label class="check"><input type="checkbox" onchange="update()"><span>Wykonałem ten krok ✓</span></label>
+</div>
+
+</div>
+
+<div class="note">
+<b>Świetna robota!</b> 🎉<br>
+Pamiętaj: nie wysyłaj danych osobowych ani zdjęć osobom, których nie znasz. Przy trudnych wiadomościach poproś dorosłego o pomoc.
+</div>
+</main>
+
+<script>
+function update(){
+  const boxes=[...document.querySelectorAll('.check input')];
+  const done=boxes.filter(b=>b.checked).length;
+  boxes.forEach(b=>{
+    const card=b.closest('.card');
+    card.classList.toggle('done',b.checked);
+    const label=b.nextElementSibling;
+    label.textContent=b.checked?'Gotowe! Świetna robota! 🎉':'Wykonałem ten krok ✓';
+  });
+  document.getElementById('bar').style.width=(done*10)+'%';
+  document.getElementById('progressText').textContent=done+' z 10';
+}
+</script>
+</body>
+</html>
