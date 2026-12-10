@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zapisz zrzut ekranu w Paint — wszystkie kroki</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,"Segoe UI",sans-serif;background:#eef4fb;color:#213650}
+main{max-width:980px;margin:auto;padding:16px}
+header{text-align:center;margin-bottom:16px}
+h1{font-size:clamp(1.6rem,4vw,2.2rem);margin:0}
+.sub{color:#5e728c;margin:8px 0 0;font-size:1.05rem}
+.progressWrap{background:#fff;border-radius:999px;padding:8px 16px;box-shadow:0 4px 16px #1a3c5c10;margin:14px auto;max-width:640px;display:flex;align-items:center;gap:12px}
+.progress{flex:1;height:16px;border-radius:999px;background:#e3ebf6;overflow:hidden}
+.progress div{height:100%;width:0%;background:linear-gradient(90deg,#2f9e6d,#275fc0);transition:width .3s}
+#progressText{font-weight:800;color:#275fc0;white-space:nowrap;font-size:.95rem}
+.grid{display:grid;gap:14px}
+.card{background:#fff;border-radius:22px;padding:18px;box-shadow:0 5px 20px #1a3c5c12;border-left:10px solid #275fc0;transition:.2s}
+.card.done{background:#f2fbf6;border-color:#2f9e6d}
+.card:nth-child(2){border-color:#2f9e6d}
+.card:nth-child(3){border-color:#e0a800}
+.card:nth-child(4){border-color:#d9556b}
+.card:nth-child(5){border-color:#7a4fd0}
+.card:nth-child(6){border-color:#275fc0}
+.card:nth-child(7){border-color:#2f9e6d}
+.card:nth-child(8){border-color:#e0a800}
+.card:nth-child(9){border-color:#d9556b}
+.step{display:inline-block;background:#275fc0;color:#fff;font-weight:800;border-radius:999px;padding:6px 14px;font-size:.95rem;margin-bottom:8px}
+.card.done .step{background:#2f9e6d}
+.title{font-size:clamp(1.15rem,3vw,1.4rem);margin:0 0 8px}
+.text{font-size:1.08rem;line-height:1.55;margin:6px 0}
+.big{background:#fff8d9;border:3px dashed #e0a800;border-radius:16px;padding:12px 14px;margin:10px 0;font-size:1.15rem;line-height:1.45}
+.example{background:#eaf1fb;border-radius:14px;padding:12px;margin:10px 0;font-size:1.02rem}
+.example b{color:#1b4f93}
+.emoji{font-size:1.7rem;margin-right:8px}
+kbd{background:#eef2f8;border:1px solid #b9c6d8;border-bottom-width:2px;border-radius:6px;padding:1px 8px;font:inherit;font-weight:800}
+.check{display:flex;align-items:center;gap:12px;margin-top:14px;background:#f6f8fc;border-radius:16px;padding:10px 14px;cursor:pointer;user-select:none}
+.check:hover{background:#eef3fb}
+.check input{width:26px;height:26px;accent-color:#2f9e6d;cursor:pointer;flex:none}
+.check span{font-weight:750;font-size:1.05rem}
+.card.done .check{background:#e6f7ee}
+.card.done .check span{color:#19643e}
+.note{background:#effaf3;border:3px solid #97c4aa;border-radius:18px;padding:16px;margin-top:16px;text-align:center}
+.note b{color:#19643e}
+@media(min-width:860px){.grid{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>🖼️ Zapisz zrzut ekranu w programie Paint</h1>
+<p class="sub">Przeczytaj wszystkie kroki. Zrób je po kolei, od góry do dołu. Po każdym wykonanym kroku zaznacz ✓.</p>
+</header>
+
+<div class="progressWrap">
+<div class="progress"><div id="bar"></div></div>
+<span id="progressText">0 z 9</span>
+</div>
+
+<div class="grid">
+
+<div class="card">
+<span class="step">Krok 1</span>
+<p class="title"><span class="emoji">🎨</span>Otwórz program Paint</p>
+<p class="text">Zrzut ekranu jest już w schowku komputera. To tak, jakbyś schował kartkę do kieszeni.</p>
+<div class="big">Wpisz w polu <b>Szukaj</b> na pasku zadań: <b>Paint</b><br>Kliknij program <b>Paint</b>.</div>
+<p class="text">Otworzy się okno do rysowania.</p>
+<label class="check"><input type="checkbox" onchange="update()"><span>Wykonałem ten krok ✓</span></label>
+</div>
+
+<div class="card">
+<span class="step">Krok 2</span>
+<p class="title"><span class="emoji">📋</span>Wklej zrzut ekranu</p>
+<p class="text">Kliknij w biały obszar w oknie Paint.</p>
+<div class="big">Naciśnij razem <kbd>Ctrl</kbd> + <kbd>V</kbd></div>
+<p class="text">W oknie Paint pojawi się obrazek z Twoimi wynikami.</p>
+<p class="text">Jeśli nic się nie pojawiło, wróć do karty z grą i zrób zrzut ekranu jeszcze raz.</p>
+<label class="check"><input type="checkbox" onchange="update()"><span>Wykonałem ten krok ✓</span></label>
+</div>
+
+<div class="card">
+<span class="step">Krok 3</span>
+<p class="title"><span class="emoji">💾</span>Zacznij zapisywanie</p>
+<p class="text">Teraz zapiszemy obrazek jako plik.</p>
+<div class="big">Naciśnij razem <kbd>Ctrl</kbd> + <kbd>S</kbd></div>
+<p class="text">Pojawi się okno, w którym wskażesz, gdzie zapisać plik.</p>
+<label class="check"><input type="checkbox" onchange="update()"><span>Wykonałem ten krok ✓</span></label>
+</div>
+
+<div class="card">
+<span class="step">Krok 4</span>
+<p class="title"><span class="emoji">📂</span>Wejdź do swojego folderu</p>
+<p class="text">W oknie zapisu kliknij po lewej stronie <b>Dokumenty</b>.</p>
+<div class="big">Znajdź swój folder i kliknij go dwa razy.</div>
+<div class="example">Nazwa Twojego folderu to Twoje imię i dwie pierwsze litery nazwiska.</div>
+<label class="check"><input type="checkbox" onchange="update()"><span>Wykonałem ten krok ✓</span></label>
+</div>
+
+<div class="card">
+<span class="step">Krok 5</span>
+<p class="title"><span class="emoji">🗓️</span>Utwórz folder z dzisiejszą datą</p>
+<p class="text">Jesteś w swoim folderze. Teraz utwórz w nim nowy folder.</p>
+<div class="big">Kliknij <b>„Nowy folder”</b> u góry okna.<br>Wpisz: <b id="dateName">…</b><br>Naciśnij <b>Enter</b>.</div>
+<div class="example">Data to dzień i miesiąc zapisany cyfrą rzymską. Na końcu nie ma kropki.</div>
+<p class="text">Jeśli taki folder już jest, po prostu go otwórz. Nie twórz drugiego.</p>
+<label class="check"><input type="checkbox" onchange="update()"><span>Wykonałem ten krok ✓</span></label>
+</div>
+
+<div class="card">
+<span class="step">Krok 6</span>
+<p class="title"><span class="emoji">🚪</span>Wejdź do nowego folderu</p>
+<div class="big">Kliknij folder z dzisiejszą datą dwa razy.</div>
+<p class="text">Sprawdź, czy u góry okna widać Twój folder i dzisiejszą datę.</p>
+<p class="text">Folder jest pusty. To dobrze, bo za chwilę zapiszesz w nim swój plik.</p>
+<label class="check"><input type="checkbox" onchange="update()"><span>Wykonałem ten krok ✓</span></label>
+</div>
+
+<div class="card">
+<span class="step">Krok 7</span>
+<p class="title"><span class="emoji">🏷️</span>Nadaj nazwę plikowi</p>
+<p class="text">Na dole okna jest pole <b>„Nazwa pliku”</b>.</p>
+<div class="big">Kliknij to pole i wpisz nazwę nowego pliku.</div>
+<div class="example">Wpisz na przykład: <b>plik_folder_program</b></div>
+<p class="text">Resztę ustawień zostaw tak, jak są.</p>
+<label class="check"><input type="checkbox" onchange="update()"><span>Wykonałem ten krok ✓</span></label>
+</div>
+
+<div class="card">
+<span class="step">Krok 8</span>
+<p class="title"><span class="emoji">✅</span>Zapisz plik</p>
+<p class="text">Kliknij przycisk w prawym dolnym rogu okna.</p>
+<div class="big">Kliknij <b>„Zapisz”</b> 💾</div>
+<p class="text">Okno zapisu zniknie. Obrazek jest zapisany w nowym folderze.</p>
+<label class="check"><input type="checkbox" onchange="update()"><span>Wykonałem ten krok ✓</span></label>
+</div>
+
+<div class="card">
+<span class="step">Krok 9</span>
+<p class="title"><span class="emoji">🔙</span>Wróć do gry</p>
+<p class="text">Spójrz na karty u góry okna przeglądarki.</p>
+<div class="big">Kliknij kartę <b>„Gra - plik, folder czy program?”</b></div>
+<p class="text">Tam czeka na Ciebie ostatni krok: wysłanie e-maila do pani Eli z zapisanym zrzutem ekranu.</p>
+<label class="check"><input type="checkbox" onchange="update()"><span>Wykonałem ten krok ✓</span></label>
+</div>
+
+</div>
+
+<div class="note">
+<b>Świetna robota!</b> 🎉<br>
+Twój zrzut ekranu jest zapisany w folderze z dzisiejszą datą.
+</div>
+</main>
+
+<script>
+(function(){
+  var months=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'];
+  var d=new Date();
+  document.getElementById('dateName').textContent=d.getDate()+'.'+months[d.getMonth()];
+})();
+function update(){
+  const boxes=[...document.querySelectorAll('.check input')];
+  const done=boxes.filter(b=>b.checked).length;
+  boxes.forEach(b=>{
+    const card=b.closest('.card');
+    card.classList.toggle('done',b.checked);
+    const label=b.nextElementSibling;
+    label.textContent=b.checked?'Gotowe! Świetna robota! 🎉':'Wykonałem ten krok ✓';
+  });
+  document.getElementById('bar').style.width=(done*100/9)+'%';
+  document.getElementById('progressText').textContent=done+' z 9';
+}
+</script>
+</body>
+</html>
