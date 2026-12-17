@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gra - wysyłam e-mail</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;font-family:Arial,Helvetica,sans-serif;background:#f6f8fc;color:#202124}
+[hidden]{display:none!important}
+#start{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:40px}
+#start h1{font-size:56px;margin:0}
+.big{font-size:32px;padding:18px 48px;border:0;border-radius:40px;background:#0b57d0;color:#fff;cursor:pointer}
+.big:disabled{background:#9aa;cursor:not-allowed}
+#game{height:100%;display:flex;flex-direction:column}
+#mock{flex:1;position:relative;overflow:hidden;background:#fff;display:flex;flex-direction:column;min-height:0}
+#browser{display:flex;gap:10px;align-items:center;padding:8px 14px;background:#dfe3eb}
+#addr{flex:1;font-size:18px;padding:8px 16px;border:2px solid transparent;border-radius:20px;background:#fff}
+#addr:read-only{color:#444}
+#page{flex:1;position:relative;min-height:0;display:flex;flex-direction:column}
+.newtab{flex:1;display:flex;align-items:center;justify-content:center;font-size:28px;color:#777}
+.ghead{display:flex;align-items:center;gap:20px;padding:8px 16px;background:#f6f8fc}
+.logo{font-size:26px;color:#c5221f;font-weight:bold;width:150px}
+.search{flex:1;max-width:600px;background:#e9eef6;border-radius:24px;padding:10px 18px;color:#666;cursor:pointer}
+.gbody{flex:1;display:flex;min-height:0;background:#f6f8fc}
+.side{width:200px;padding:8px}
+.compbtn{display:flex;align-items:center;gap:10px;font-size:18px;padding:16px 22px;background:#c2e7ff;border:0;border-radius:16px;cursor:pointer;margin-bottom:12px}
+.folder{padding:8px 16px;border-radius:0 16px 16px 0;font-size:16px;cursor:pointer}
+.folder.act{background:#d3e3fd;font-weight:bold}
+.main{flex:1;background:#fff;border-radius:16px;margin:0 8px 8px 0;overflow:auto;position:relative}
+.row{display:flex;gap:16px;padding:12px 16px;border-bottom:1px solid #e5e5e5;cursor:pointer;font-size:16px}
+.row:hover{box-shadow:0 1px 4px #0003}
+.row b{width:170px;flex:none}.row .sn{color:#666;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mailv{padding:20px 28px;font-size:20px}
+.mailv h2{margin:0 0 6px}.meta{color:#666;font-size:15px;margin-bottom:20px}
+.secret{display:inline-block;font-size:44px;font-weight:bold;color:#0b57d0;margin:6px 0}
+.achip{display:inline-block;margin-top:14px;padding:8px 14px;border:1px solid #bbb;border-radius:8px;background:#f1f3f4}
+.banner{margin:14px;padding:14px;background:#e6f4ea;border:2px solid #34a853;border-radius:10px;font-size:17px}
+#comp{position:absolute;right:24px;bottom:0;width:520px;background:#fff;border-radius:12px 12px 0 0;box-shadow:0 0 14px #0006;z-index:5;display:flex;flex-direction:column}
+#comp .ch{background:#041e49;color:#fff;padding:10px 14px;border-radius:12px 12px 0 0;font-size:15px}
+.crow{display:flex;align-items:center;border-bottom:1px solid #e5e5e5;padding:6px 12px;position:relative;font-size:16px;gap:8px}
+.crow input{flex:1;border:0;outline:0;font-size:16px;padding:4px;min-width:0}
+.crow span.l{color:#666;width:55px}
+.chip{background:#e8eaed;border-radius:14px;padding:3px 10px;font-size:14px}
+.sug{position:absolute;left:60px;top:100%;background:#fff;box-shadow:0 2px 10px #0005;padding:10px 14px;z-index:9;cursor:pointer;font-size:15px}
+.sug:hover{background:#e8f0fe}
+#bodyf{border:0;outline:0;resize:none;height:150px;font-size:16px;padding:10px 14px;font-family:inherit}
+.chips{padding:6px 14px}
+.tool{display:flex;align-items:center;gap:6px;padding:10px 14px}
+.send{display:flex;border-radius:20px;overflow:hidden;background:#0b57d0;color:#fff;margin-right:10px}
+.send div{padding:11px 20px;cursor:pointer;font-weight:bold;font-size:16px}
+.send .arr{padding:11px 11px;border-left:1px solid #fff8;font-size:12px}
+.ic{width:38px;height:38px;border-radius:8px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#444;font-size:20px}
+.ic.aa{background:#d3e3fd;font-size:22px;font-family:Georgia,serif}
+.ic:hover{background:#eee}.ic svg{width:22px;height:22px;fill:none;stroke:#444;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ic.fill svg{fill:#444;stroke:none}
+.sp{flex:1}
+#dlg{position:absolute;inset:0;background:#0006;z-index:20;display:flex;align-items:center;justify-content:center}
+#dlg .box{background:#fff;width:520px;border-radius:8px;box-shadow:0 0 20px #000a}
+#dlg .tt{background:#eee;padding:10px 14px;font-size:16px;border-radius:8px 8px 0 0}
+#dlg .fl{padding:12px;display:flex;gap:12px;flex-wrap:wrap}
+.file{width:140px;padding:12px;text-align:center;border:2px solid transparent;border-radius:6px;cursor:pointer;word-break:break-all}
+.file.sel{background:#cce4ff;border-color:#4a90e2}
+.file i{display:block;font-size:40px;font-style:normal}
+#dlg .bt{padding:12px;text-align:right;display:flex;gap:10px;justify-content:flex-end}
+#dlg .bt button{font-size:16px;padding:8px 22px;cursor:pointer}
+.okbox{outline:5px solid #2e9e44!important;outline-offset:2px;border-radius:8px}
+#panel{background:#fff;border-top:3px solid #0b57d0;padding:10px 20px 12px;text-align:center}
+#barw{height:14px;background:#e0e0e0;border-radius:7px;margin-bottom:10px;overflow:hidden}
+#bar{height:100%;width:0;background:#34a853;transition:width .5s}
+#q{font-size:24px;margin:4px 0}
+.sample{display:inline-block;text-align:left;background:#f1f3f4;padding:6px 16px;margin:6px;border-radius:8px;font-size:20px}
+#hint{margin:6px auto;background:#fff3a0;font-weight:bold;font-size:22px;padding:8px;border-radius:8px;max-width:900px}
+#fb{min-height:30px;font-size:22px;color:#c5221f;font-weight:bold}
+#fb.good{color:#2e9e44}
+#btns{display:flex;gap:16px;justify-content:center;margin-top:6px}
+#btns button{font-size:22px;padding:10px 28px;border-radius:24px;border:2px solid #0b57d0;background:#fff;cursor:pointer}
+#btns .main2{background:#0b57d0;color:#fff}
+#btns button:disabled{opacity:.4;cursor:not-allowed}
+#ans{display:flex;gap:16px;justify-content:center;margin-top:6px}
+#ans button{font-size:22px;padding:10px 40px;border-radius:24px;border:2px solid #444;background:#fff;cursor:pointer}
+#report{height:100%;padding:16px 40px;text-align:center;display:flex;flex-direction:column;gap:8px}
+#report h1{margin:0;font-size:36px}
+#report table{margin:0 auto;border-collapse:collapse;font-size:18px;background:#fff}
+#report td,#report th{border:1px solid #ccc;padding:5px 14px;text-align:left}
+#report th{background:#e8f0fe}
+#report .rb{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+#report .rb button{font-size:20px;padding:10px 24px;border-radius:24px;border:2px solid #0b57d0;background:#0b57d0;color:#fff;cursor:pointer}
+#report .rb button:disabled{background:#ccc;border-color:#ccc;cursor:not-allowed}
+#cf{position:fixed;inset:0;pointer-events:none;z-index:99}
+</style></head><body>
+<div id="start"><h1>Gra - wysyłam e-mail</h1><button class="big" id="go">Zaczynamy!</button></div>
+<div id="game" hidden>
+ <div id="mock"></div>
+ <div id="panel">
+  <div id="barw"><div id="bar"></div></div>
+  <div id="q"></div><div id="hint" hidden></div><div id="fb"></div>
+  <div id="ans" hidden><button data-act="yes">Tak, ma załącznik</button><button data-act="no">Nie, nie ma załącznika</button></div>
+  <div id="btns"><button id="bh">Podpowiedź</button><button id="bc" class="main2">Sprawdź</button><button id="bn" disabled>Dalej</button></div>
+ </div>
+</div>
+<div id="report" hidden></div>
+<canvas id="cf"></canvas>
+<script>
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const WORDS=['kot','dom','las','ryba','lampa','słoń','mama','sowa','auto','kwiat','pies','balon','książka','słońce'];
+const WORD=WORDS[Math.floor(Math.random()*WORDS.length)];
+const SAMPLE="Dzień dobry,\nTo mój pierwszy email\nPozdrawiam, uczeń";
+const TEACHER='ela.makiejdrzazga@fingo.edu.pl';
+const FILES=[['🖼️','obrazek.png'],['🎨','rysunek.jpg'],['📄','dokument.txt']];
+const T=[
+{n:1,t:'Wejście na stronę Google Mail',q:'Wejdź na stronę Google Mail: wpisz adres w pasku u góry i naciśnij Enter.',h:'Wpisz w pasku: <b>mail.google.com</b>',s:'wpisz adres strony w pasku u góry'},
+{n:2,t:'Otwarcie ostatniego maila',q:'Otwórz ostatni mail (na samej górze listy) i przeczytaj słowo w jego treści.',h:'Kliknij pierwszy mail na liście, ten od Pani Eli.',s:'otwórz najnowszy mail, na samej górze listy'},
+{n:3,t:'Nowy e-mail',q:'Utwórz nowy e-mail.',h:'Kliknij duży przycisk „Utwórz” po lewej stronie.',s:'kliknij „Utwórz”'},
+{n:4,t:'Adres pani Eli',q:'W polu „Do” wpisz <b>ela</b>, a potem kliknij podpowiedziany adres.',h:'Wpisz trzy litery: <b>ela</b>. Pod polem pokaże się adres. Kliknij go.',s:'wpisz „ela” w polu „Do” i kliknij podpowiedź'},
+{n:5,t:'Temat maila',q:'W polu „Temat” wpisz słowo z maila, który przeczytałeś. Potem kliknij „Sprawdź”.',h:'',s:'wpisz temat i kliknij „Sprawdź”'},
+{n:6,t:'Treść maila',q:'W dużym polu wpisz treść maila: powitanie, zdanie i pożegnanie z podpisem. Możesz przepisać:<br><div class="sample">Dzień dobry,<br>To mój pierwszy email<br>Pozdrawiam, uczeń</div><br>Potem kliknij „Sprawdź”.',h:'Przepisz tekst z ramki do dużego pola.',s:'wpisz treść w dużym polu i kliknij „Sprawdź”'},
+{n:7,t:'Załącznik',q:'Dodaj załącznik: kliknij spinacz i wybierz dowolny plik.',h:'Spinacz jest na dole okna maila. Potem kliknij plik i „Otwórz” albo kliknij plik dwa razy.',s:'kliknij spinacz'},
+{n:8,t:'Wysłanie maila',q:'Wyślij maila: kliknij niebieski przycisk „Wyślij”.',h:'Przycisk „Wyślij” jest w lewym dolnym rogu okna maila.',s:'kliknij niebieski przycisk „Wyślij”'},
+{n:9,t:'Sprawdzenie w „Wysłane”',q:'Wejdź w „Wysłane”, otwórz swój mail i odpowiedz: czy mail ma załącznik?',h:'Kliknij „Wysłane” po lewej, potem kliknij swój mail. Szukaj spinacza lub nazwy pliku.',s:'wejdź w „Wysłane” i otwórz swój mail'}];
+const LAB={addr:'pasek adresu',openLatest:'najnowszy mail',openOld:'starszy mail',compose:'przycisk „Utwórz”',toField:'pole „Do”',suggestion:'podpowiedziany adres',subject:'pole „Temat”',body:'duże pole na treść',attachBtn:'spinacz',send:'przycisk „Wyślij”',sentFolder:'folder „Wysłane”',inboxFolder:'folder „Odebrane”',sentMail:'wysłany mail',other:'inny przycisk',yes:'odpowiedź „Tak”',no:'odpowiedź „Nie”'};
+let U={},S,cur,queue,round,locked,res={},t0,doneCount=0,timer=null,tries=0,hinted=false,mist=0,sentClicked=false;
+
+function preset(n){
+ const s={loaded:n>1,folder:'inbox',open:null,compose:n>=4&&n<=8,to:n>=5,toText:'',subject:n>=6?(U.subject||WORD):'',body:n>=7?(U.body||SAMPLE):'',att:n>=8?(U.att||'obrazek.png'):null,sent:null,banner:false,dlg:false,sel:null};
+ if(n===9){s.sent={subject:U.subject||WORD,body:U.body||SAMPLE,att:U.att||'obrazek.png'};}
+ return s;}
+const ICO={
+ clip:'<svg viewBox="0 0 24 24"><path d="M16 6v10.5a4 4 0 0 1-8 0V6a2.5 2.5 0 0 1 5 0v10a1 1 0 0 1-2 0V7"/></svg>',
+ link:'<svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>',
+ emo:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 14a4.5 4.5 0 0 0 8 0"/><circle cx="9" cy="10" r=".8"/><circle cx="15" cy="10" r=".8"/></svg>',
+ drive:'<svg viewBox="0 0 24 24"><path d="M8 3h8l6 10-4 7H6l-4-7z M8 3l6 10 M16 3L10 13 M2 13h12"/></svg>',
+ img:'<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M5 17l5-6 3 4 2-2 4 4"/></svg>',
+ lock:'<svg viewBox="0 0 24 24"><rect x="5" y="11" width="11" height="9" rx="1"/><path d="M7.5 11V8a3 3 0 0 1 6 0v3"/><circle cx="18" cy="17" r="4" fill="#fff"/><path d="M18 15v2.5h1.5"/></svg>',
+ pen:'<svg viewBox="0 0 24 24"><path d="M4 20l1-4L16 5l3 3L8 19z M14 7l3 3"/></svg>',
+ dots:'<svg viewBox="0 0 24 24" class="x"><circle cx="12" cy="5" r="1.6" fill="#444"/><circle cx="12" cy="12" r="1.6" fill="#444"/><circle cx="12" cy="19" r="1.6" fill="#444"/></svg>',
+ trash:'<svg viewBox="0 0 24 24"><path d="M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13M10 11v6M14 11v6"/></svg>'};
+
+function render(){
+ const m=$('#mock');
+ let h='<div id="browser"><span style="font-size:22px">←  →  ⟳</span><input id="addr" '+(S.loaded?'readonly value="https://mail.google.com/mail/u/0/#inbox"':'placeholder="Wpisz adres strony" autocomplete="off" data-act="addr"')+'></div><div id="page">';
+ if(!S.loaded){h+='<div class="newtab">Nowa karta: wpisz adres strony w pasku u góry</div>';}
+ else{
+  h+='<div class="ghead"><div class="logo">✉ Gmail</div><div class="search" data-act="other" data-l="pole wyszukiwania">Szukaj w poczcie</div></div><div class="gbody"><div class="side"><button class="compbtn" data-act="compose">✏️ Utwórz</button><div class="folder '+(S.folder==='inbox'?'act':'')+'" data-act="inboxFolder">Odebrane</div><div class="folder" data-act="other" data-l="folder „Oznaczone gwiazdką”">Oznaczone gwiazdką</div><div class="folder '+(S.folder==='sent'?'act':'')+'" data-act="sentFolder">Wysłane</div><div class="folder" data-act="other" data-l="folder „Wersje robocze”">Wersje robocze</div></div><div class="main">';
+  if(S.banner&&S.sent)h+='<div class="banner"><b>Wiadomość wysłana.</b><br>Do: '+TEACHER+'<br>Temat: '+esc(S.sent.subject)+'<br>Treść: '+esc(S.sent.body).replace(/\n/g,'<br>')+(S.sent.att?'<br>📎 '+esc(S.sent.att):'')+'</div>';
+  if(S.folder==='inbox'){
+   if(S.open==='latest')h+='<div class="mailv"><h2>Tajne słowo</h2><div class="meta">Od: Pani Ela &lt;'+TEACHER+'&gt;</div>Cześć! Tajne słowo to:<br><span class="secret">'+esc(WORD)+'</span><br>Zapamiętaj je. Pa!</div>';
+   else if(S.open==='old')h+='<div class="mailv"><h2>Witamy w Gmailu</h2><div class="meta">Od: Zespół Gmaila</div>To jest starszy mail.</div>';
+   else h+='<div class="row" data-act="openLatest"><b>Pani Ela</b><span class="sn"><strong>Tajne słowo</strong> - Cześć! Otwórz mnie i przeczytaj.</span></div><div class="row" data-act="openOld"><b>Zespół Gmaila</b><span class="sn">Witamy w Gmailu - Zacznij korzystać z poczty.</span></div><div class="row" data-act="openOld"><b>Klub Bajek</b><span class="sn">Nowe bajki na zimę - Zobacz, co nowego.</span></div>';
+  }else{
+   if(!S.sent)h+='<div class="mailv">Brak wysłanych wiadomości.</div>';
+   else if(S.open==='sent')h+='<div class="mailv"><h2>'+esc(S.sent.subject)+'</h2><div class="meta">Do: '+TEACHER+'</div>'+esc(S.sent.body).replace(/\n/g,'<br>')+'<br>'+(S.sent.att?'<span class="achip" id="achip">📎 '+esc(S.sent.att)+'</span>':'')+'</div>';
+   else h+='<div class="row" data-act="sentMail"><b>Do: Ela</b><span class="sn"><strong>'+esc(S.sent.subject)+'</strong> - '+esc(S.sent.body).replace(/\n/g,' ')+'</span>'+(S.sent.att?'<span>📎</span>':'')+'</div>';
+  }
+  h+='</div></div>';
+ }
+ if(S.compose){
+  h+='<div id="comp"><div class="ch">Nowa wiadomość</div><div class="crow"><span class="l">Do</span>'+(S.to?'<span class="chip">Ela Makiejdrzazga &lt;'+TEACHER+'&gt;</span>':'<input id="tof" data-act="toField" value="'+esc(S.toText)+'" autocomplete="off"><div class="sug" id="sug" data-act="suggestion" '+(/^el/i.test(S.toText.trim())?'':'hidden')+'><b>Ela Makiejdrzazga</b> '+TEACHER+'</div>')+'</div><div class="crow"><span class="l">Temat</span><input id="subj" data-act="subject" value="'+esc(S.subject)+'" autocomplete="off"></div><textarea id="bodyf" data-act="body">'+esc(S.body)+'</textarea>'+(S.att?'<div class="chips"><span class="achip attchip">📎 '+esc(S.att)+'</span></div>':'')+
+  '<div class="tool"><div class="send"><div data-act="send">Wyślij</div><div class="arr" data-act="other" data-l="strzałka obok „Wyślij”">▼</div></div><div class="ic aa" data-act="other" data-l="przycisk „Aa”">Aa</div><div class="ic" data-act="attachBtn" title="Dołącz pliki">'+ICO.clip+'</div><div class="ic" data-act="other" data-l="link">'+ICO.link+'</div><div class="ic" data-act="other" data-l="emotikona">'+ICO.emo+'</div><div class="ic" data-act="other" data-l="Dysk Google">'+ICO.drive+'</div><div class="ic" data-act="other" data-l="obrazek">'+ICO.img+'</div><div class="ic" data-act="other" data-l="kłódka">'+ICO.lock+'</div><div class="ic" data-act="other" data-l="długopis">'+ICO.pen+'</div><div class="ic" data-act="other" data-l="trzy kropki">'+ICO.dots+'</div><div class="sp"></div><div class="ic" data-act="other" data-l="kosz">'+ICO.trash+'</div></div></div>';
+ }
+ h+='</div>';
+ if(S.dlg){h+='<div id="dlg"><div class="box"><div class="tt">Otwieranie</div><div class="fl">'+FILES.map(f=>'<div class="file'+(S.sel===f[1]?' sel':'')+'" data-file="'+f[1]+'"><i>'+f[0]+'</i>'+f[1]+'</div>').join('')+'</div><div class="bt"><button data-fo="1">Otwórz</button><button data-fc="1">Anuluj</button></div></div></div>';}
+ m.innerHTML=h;
+}
+function setFb(t,good){const f=$('#fb');f.innerHTML=t;f.className=good?'good':'';}
+function startTask(i){
+ cur=i;const t=T[i-1];S=preset(i);locked=false;tries=0;hinted=false;mist=0;sentClicked=false;
+ let q=(round===2?'<b>Powtórka.</b> ':'')+t.q;
+ if(i===5&&round===2)q+=' Słowo z maila: <b>'+esc(WORD)+'</b>.';
+ $('#q').innerHTML=q;$('#hint').hidden=true;setFb('');
+ $('#ans').hidden=i!==9;$('#bn').disabled=true;$('#bc').disabled=false;$('#bh').disabled=false;
+ render();
+}
+function hintText(i){
+ if(i===5)return 'Liczba liter w słowie: <b>'+WORD.length+'</b>. Zaczyna się na literę <b>'+esc(WORD[0])+'</b>.';
+ return T[i-1].h;}
+function mistake(msg){mist++;setFb(msg);}
+function wrongClick(act,el){
+ const lab=act==='other'?(el.dataset.l||LAB.other):LAB[act];
+ mistake('To jest '+lab+'. Teraz trzeba: '+T[cur-1].s+'.');}
+function ok(sel){
+ locked=true;
+ const r=res[cur]||(res[cur]={});
+ const flawed=mist>0||hinted;
+ if(round===1){r.mist=mist;r.hint=hinted;r.tries=tries;doneCount++;}else{r.retry=flawed?'znowu z pomyłką lub podpowiedzią':'bez pomocy';}
+ setFb('Brawo!',true);
+ const e=sel&&document.querySelector(sel);if(e)e.classList.add('okbox');
+ $('#bar').style.width=Math.round(100*(round===1?doneCount:9)/9)+'%';
+ $('#bc').disabled=true;$('#bh').disabled=true;
+ confetti();
+ if(cur===2){setFb('Brawo! Przeczytaj słowo i zapamiętaj je. Potem kliknij „Dalej”.',true);$('#bn').disabled=false;return;}
+ if(!flawed){timer=setTimeout(next,2000);}else{$('#bn').disabled=false;}
+}
+function next(){
+ clearTimeout(timer);if(!locked)return;
+ const idx=queue.indexOf(cur);
+ if(idx+1<queue.length)return startTask(queue[idx+1]);
+ if(round===1){
+  const re=queue.filter(n=>res[n].mist>0||res[n].hint);
+  if(re.length){round=2;queue=re.sort(()=>Math.random()-.5);return startTask(queue[0]);}
+ }
+ showReport();
+}
+const NEU={1:['addr'],2:[],3:[],4:['toField'],5:['toField','subject'],6:['toField','subject','body'],7:['toField','subject','body'],8:[],9:['sentFolder','inboxFolder','sentMail']};
+const EXP={2:'openLatest',3:'compose',4:'suggestion',7:'attachBtn',8:'send'};
+document.addEventListener('click',e=>{
+ if(!$('#game')||$('#game').hidden||locked&&!e.target.closest('[data-act]'))return;
+ const f=e.target.closest('[data-file]');
+ if(f&&S.dlg&&!locked){S.sel=f.dataset.file;
+  if(e.detail>=2){addFile();return;}
+  render();return;}
+ if(e.target.closest('[data-fo]')){if(!S.sel){setFb('Najpierw kliknij plik, potem „Otwórz”.');return;}addFile();return;}
+ if(e.target.closest('[data-fc]')){S.dlg=false;S.sel=null;render();return;}
+ const el=e.target.closest('[data-act]');if(!el||locked)return;
+ const act=el.dataset.act;
+ if(act==='other'||(!NEU[cur].includes(act)&&EXP[cur]!==act&&!(cur===9&&(act==='yes'||act==='no')))){return wrongClick(act,el);}
+ if(act==='openLatest'){S.open='latest';render();return ok('.mailv');}
+ if(act==='compose'){S.compose=true;render();return ok('#comp');}
+ if(act==='suggestion'){S.to=true;render();return ok('.chip');}
+ if(act==='attachBtn'){S.dlg=true;S.sel=null;render();return;}
+ if(act==='send'){S.sent={subject:S.subject,body:S.body,att:S.att};S.compose=false;S.banner=true;render();return ok('.banner');}
+ if(act==='sentFolder'){S.folder='sent';S.open=null;render();return;}
+ if(act==='inboxFolder'){S.folder='inbox';S.open=null;render();return;}
+ if(act==='sentMail'){S.open='sent';render();return;}
+ if(act==='yes'){if(S.open!=='sent')return mistake('Najpierw wejdź w „Wysłane” i otwórz swój mail.');return ok('#achip');}
+ if(act==='no'){return mistake('Spójrz jeszcze raz na otwarty mail. Przy mailu jest spinacz i nazwa pliku.');}
+});
+function addFile(){S.att=S.sel;U.att=S.sel;S.dlg=false;S.sel=null;render();ok('.attchip');}
+document.addEventListener('input',e=>{
+ if(!S||locked)return;
+ if(e.target.id==='tof'){S.toText=e.target.value;const sg=$('#sug');if(sg)sg.hidden=!/^el/i.test(S.toText.trim());}
+ if(e.target.id==='subj')S.subject=e.target.value;
+ if(e.target.id==='bodyf')S.body=e.target.value;
+});
+document.addEventListener('keydown',e=>{
+ if(e.key!=='Enter'||locked||$('#game').hidden)return;
+ if(e.target.id==='addr'||e.target.id==='subj'){e.preventDefault();check();}
+});
+function check(){
+ if(locked)return;
+ if(cur===1){
+  const v=$('#addr').value;let a=v.trim().toLowerCase().replace(/^https?:\/\//,'').replace(/^www\./,'').replace(/\/.*$/,'');
+  tries++;
+  if(!a){return mistake('Pasek adresu jest pusty. Wpisz adres strony.');}
+  if(a==='mail.google.com'||a==='gmail.com'){S.loaded=true;render();return ok('#browser');}
+  return mistake('Taka strona nie istnieje. Zajrzyj do podpowiedzi i wpisz adres jeszcze raz.');
+ }
+ if(cur===4){
+  const v=S.toText.trim().toLowerCase();
+  if(!v)return mistake('Pole „Do” jest puste. Wpisz: ela');
+  if(v!=='ela'&&!/^el/.test(v))return mistake('Wpisałeś coś innego niż „ela”. Wpisz trzy litery: ela');
+  return mistake('Adres pani Eli jest pod polem. Kliknij go, żeby go wybrać.');
+ }
+ if(cur===5){
+  const v=S.subject.trim().toLowerCase();
+  if(!v)return mistake('Pole „Temat” jest puste. Wpisz słowo z maila.');
+  if(v===WORD.toLowerCase()){U.subject=S.subject;return ok('#subj');}
+  tries++;let m;
+  if(v[0]!==WORD[0])m='Pierwsza litera nie pasuje.';else if(v.length<WORD.length)m='Brakuje liter.';else if(v.length>WORD.length)m='Jest za dużo liter.';else m='Któraś litera jest inna.';
+  m+=' Liczba liter w słowie: '+WORD.length+'.';
+  if(tries>=3)m+=' Tajne słowo to: <b>'+esc(WORD)+'</b>. Wpisz je w temacie.';
+  return mistake(m);
+ }
+ if(cur===6){
+  const v=S.body.trim();
+  if(!v)return mistake('Duże pole jest puste. Wpisz treść maila albo przepisz tekst z ramki.');
+  if(v.length<8)return mistake('Treść jest za krótka. Przepisz tekst z ramki.');
+  U.body=S.body;return ok('#bodyf');
+ }
+ setFb('Tu „Sprawdź” nie jest potrzebne. Kliknij na stronie: '+T[cur-1].s+'.');
+}
+$('#bc').onclick=check;
+$('#bn').onclick=next;
+$('#bh').onclick=()=>{if(locked)return;hinted=true;const h=$('#hint');h.innerHTML=hintText(cur);h.hidden=false;};
+$('#go').onclick=()=>{
+ try{document.documentElement.requestFullscreen().catch(()=>{});}catch(e){}
+ $('#start').hidden=true;$('#game').hidden=false;t0=Date.now();round=1;queue=[1,2,3,4,5,6,7,8,9];startTask(1);
+};
+function confetti(){
+ const c=$('#cf');c.width=innerWidth;c.height=innerHeight;const x=c.getContext('2d');
+ const r=$('#barw').getBoundingClientRect();const bx=r.left+r.width*Math.min(1,(round===1?doneCount:9)/9);
+ const ps=Array.from({length:35},()=>({x:bx,y:r.top,vx:(Math.random()-.5)*6,vy:-Math.random()*7-2,c:['#ea4335','#fbbc04','#34a853','#4285f4'][Math.floor(Math.random()*4)]}));
+ let f=0;(function a(){x.clearRect(0,0,c.width,c.height);ps.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.3;x.fillStyle=p.c;x.fillRect(p.x,p.y,6,6);});if(++f<60)requestAnimationFrame(a);else x.clearRect(0,0,c.width,c.height);})();
+}
+const ROM=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'];
+function resText(n){const r=res[n];const p=[];if(r.mist)p.push('pomyłki: '+r.mist);if(r.hint)p.push('podpowiedź');let s=p.length?p.join(', '):'bez pomocy';if(r.retry)s+=' (powtórka: '+r.retry+')';return s;}
+function showReport(){
+ $('#game').hidden=true;$('#report').hidden=false;
+ const d=new Date(),sec=Math.round((Date.now()-t0)/1000),tm=Math.floor(sec/60)+' min '+(sec%60)+' s';
+ const ds=d.toLocaleDateString('pl-PL');
+ const clean=T.filter(t=>!res[t.n].mist&&!res[t.n].hint).length;
+ $('#report').innerHTML='<h1>Brawo! Koniec gry</h1><div>Data: '+ds+' &nbsp; Czas całego quizu: '+tm+' &nbsp; Bez pomocy: '+clean+' z 9</div><table><tr><th>Nr</th><th>Zadanie</th><th>Wynik</th></tr>'+T.map(t=>'<tr><td>'+t.n+'</td><td>'+t.t+'</td><td>'+resText(t.n)+'</td></tr>').join('')+'</table><div class="rb"><button id="snd">Wyślij rozwiązania do nauczyciela</button><button id="again" disabled>Zagraj jeszcze raz</button><button id="home" disabled>Wróć do ekranu głównego</button></div>';
+ $('#snd').onclick=()=>{
+  const subj='zadanie '+d.getDate()+'.'+ROM[d.getMonth()];
+  const p1='Gra - wysyłam e-mail\nData: '+ds+'\nCzas: '+tm+'\nBez pomocy: '+clean+' z 9\n';
+  const p2='\nSzczegóły:\n'+T.map(t=>t.n+'. '+t.t+' - '+resText(t.n)).join('\n')+'\n';
+  const body=p1+'\n'.repeat(135)+p2;
+  window.open('https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(TEACHER)+'&su='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body),'_blank');
+  $('#again').disabled=false;$('#home').disabled=false;
+ };
+ $('#again').onclick=()=>location.reload();
+ $('#home').onclick=()=>{location.href='index.html';};
+}
+</script></body></html>
